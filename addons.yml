@@ -171,16 +171,6 @@ log_whitelist:
   # --- Known upstream bugs. These are REAL, not benign. They are listed here
   # --- only so a pre-existing defect does not hold the whole matrix red; delete
   # --- each entry once the upstream fix ships, so the suite starts guarding it.
-  - pattern: "Mob chances add up to > 100% in \\w+ biome recipe!"
-    reason: >
-      KNOWN BUG (Greenhouses): shipped biomes.yml has PLAINS mob weights summing
-      over 100%, so SHEEP is dropped. Fires on every MC version — not version
-      drift. Remove this entry when Greenhouses fixes its config.
-
-  - pattern: "Duplicate locale file '[^']+': '[^']+' already exists"
-    reason: >
-      KNOWN BUG (Border): ships both zh_CN.yml and zh-CN.yml, so one is ignored.
-      Remove this entry when Border drops the underscore version.
 
 server_plugins:
   - name: Vault
