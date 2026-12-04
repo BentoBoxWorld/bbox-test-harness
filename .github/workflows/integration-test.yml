@@ -22,7 +22,7 @@ jobs:
       versions: ${{ steps.get-versions.outputs.versions }}
     steps:
       - name: Checkout test harness
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Read versions from addons.yml
         id: get-versions
@@ -47,10 +47,10 @@ jobs:
 
     steps:
       - name: Checkout test harness
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -106,21 +106,21 @@ jobs:
 
       - name: Upload JUnit results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: junit-results-${{ matrix.mc_version }}
           path: /tmp/junit-results-${{ matrix.mc_version }}.xml
 
       - name: Upload server log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: server-log-${{ matrix.mc_version }}
           path: /tmp/bbox-server-${{ matrix.mc_version }}.log
 
       - name: Publish test results
         if: always()
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v3
         with:
           name: Integration Tests — MC ${{ matrix.mc_version }}
           path: /tmp/junit-results-${{ matrix.mc_version }}.xml
